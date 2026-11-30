@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Boletos | Venta de boletos{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">DISPONIBILIDAD</p><h1>Seleccionar asiento</h1><p class="muted">Cada fecha tiene 15 asientos. Los ocupados no se pueden volver a vender.</p></div></div>
+<section class="panel">
+  <form method="get" action="{{ url_for('boletos') }}" class="date-form">
+    <label for="fecha">Fecha del viaje</label>
+    <input id="fecha" name="fecha" type="date" min="{{ hoy }}" value="{{ fecha }}" required>
+    <button class="boton secundario" type="submit">Consultar fecha</button>
+  </form>
+  <div class="seat-legend"><span><i class="seat-sample available"></i> Disponible</span><span><i class="seat-sample occupied"></i> Vendido</span></div>
+  <div class="seats">
+    {% for numero in range(1, 16) %}
+      {% if numero in ocupados %}
+        <div class="seat occupied-seat" aria-label="Asiento {{ numero }}, vendido"><strong>{{ "%02d"|format(numero) }}</strong><small>Vendido</small></div>
+      {% else %}
+        <a class="seat available-seat" href="{{ url_for('venta', fecha=fecha, asiento=numero) }}" aria-label="Elegir asiento {{ numero }}"><strong>{{ "%02d"|format(numero) }}</strong><small>Elegir</small></a>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <p class="muted note">{{ 15 - ocupados|length }} asientos disponibles de 15 para el {{ fecha }}.</p>
+</section>
+{% endblock %}

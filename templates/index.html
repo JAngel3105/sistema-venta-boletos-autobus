@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Inicio | Venta de boletos{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">SISTEMA DE TAQUILLA</p>
+  <h1>Venta de boletos</h1>
+  <p class="muted intro">Administra los viajes, selecciona asientos y consulta las ventas desde un solo lugar.</p>
+  <a class="boton" href="{{ url_for('boletos') }}">Registrar una venta</a>
+</section>
+<section class="stats">
+  <article class="stat-card"><span class="stat-label">Boletos vendidos</span><strong>{{ total_ventas }}</strong><small>Registros guardados en la base local</small></article>
+  <article class="stat-card"><span class="stat-label">Asientos por viaje</span><strong>15</strong><small>Disponibilidad independiente por fecha</small></article>
+</section>
+<section class="panel">
+  <h2>Accesos rápidos</h2>
+  <div class="quick-links">
+    <a class="quick-link" href="{{ url_for('boletos') }}"><strong>Elegir asientos</strong><span>Consulta disponibilidad y registra pasajeros.</span></a>
+    <a class="quick-link" href="{{ url_for('vendidos') }}"><strong>Ver boletos vendidos</strong><span>Revisa fecha, asiento y nombre del pasajero.</span></a>
+  </div>
+</section>
+{% endblock %}

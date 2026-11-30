@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Boletos vendidos | Venta de boletos{% endblock %}
+{% block content %}
+<div class="page-heading heading-row"><div><p class="eyebrow">REGISTRO DE VENTAS</p><h1>Boletos vendidos</h1><p class="muted">Consulta los boletos guardados en la base de datos local.</p></div><a class="boton" href="{{ url_for('boletos') }}">Nueva venta</a></div>
+<section class="panel table-panel">
+  {% if ventas %}
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Fecha de viaje</th><th>Asiento</th><th>Pasajero</th><th>Fecha de registro</th></tr></thead>
+  <tbody>{% for v in ventas %}<tr><td>#{{ v.id }}</td><td>{{ v.fecha_viaje }}</td><td><span class="seat-tag">{{ "%02d"|format(v.asiento) }}</span></td><td>{{ v.nombre }}</td><td>{{ v.fecha_registro }}</td></tr>{% endfor %}</tbody></table></div>
+  {% else %}
+  <div class="empty"><h2>Aún no hay ventas</h2><p>Cuando registres un boleto, aparecerá en esta tabla.</p><a class="boton" href="{{ url_for('boletos') }}">Registrar primer boleto</a></div>
+  {% endif %}
+</section>
+{% endblock %}
